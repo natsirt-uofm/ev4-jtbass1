@@ -20,7 +20,7 @@
           <td><%= g.year.blank? ? 'N/A' : g.year %></td>
           <td><%= g.publisher.blank? ? 'N/A' : g.publisher %></td>
           <td><%= g.genre.blank? ? 'N/A' : g.genre %> </td>
-          <td>delete</td>
+          <td><%= button_to 'delete', video_game_path(g), method: :delete, class: 'btn btn-link p-0 pb-1 m-0', form: { class: 'd-line' }, data: { turbo: false} %></td>
         </tr>
       <% end %>
     </tbody>
@@ -29,5 +29,5 @@
 </div>
 
 <p>
-  Create video game
+  <%= link_to 'Create video game', new_video_game_path %>
 </p>
